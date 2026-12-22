@@ -10,18 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #050811;
-      --bg-slide: #0b1120;
-      --bg-card: #131c31;
-      --bg-card-alt: #18233c;
-      --border: rgba(148, 163, 184, 0.16);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-blue: #38bdf8;
-      --accent-amber: #fbbf24;
-      --accent-rose: #fb7185;
-      --accent-emerald: #34d399;
-      --accent-indigo: #818cf8;
+      --bg-outer: #e7e2d8;
+      --bg-slide: #f6f4ef;
+      --bg-card: #ffffff;
+      --bg-card-alt: #efebe3;
+      --border: rgba(28, 25, 23, 0.14);
+      --border-strong: rgba(28, 25, 23, 0.28);
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --accent-green: #0f4c3a;
+      --accent-red: #b91c1c;
+      --accent-amber: #b45309;
+      --accent-blue: #1e40af;
+      --accent-slate: #475569;
     }
 
     * {
@@ -47,19 +48,28 @@
       position: relative;
       width: min(96vw, calc(90vh * 16 / 9));
       aspect-ratio: 16 / 9;
-      background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
-                  radial-gradient(circle at 15% 85%, rgba(129, 140, 248, 0.08), transparent 45%),
-                  var(--bg-slide);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      background: var(--bg-slide);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 24px 55px rgba(28, 25, 23, 0.18);
       overflow: hidden;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-green) 0%, var(--accent-green) 68%, var(--accent-red) 68%, var(--accent-red) 100%);
+      z-index: 10;
     }
 
     .slide {
       position: absolute;
       inset: 0;
-      padding: 3.2% 4.2% 5.5% 4.2%;
+      padding: 3.4% 4.2% 5.5% 4.2%;
       display: none;
       flex-direction: column;
       justify-content: space-between;
@@ -74,35 +84,37 @@
 
     .slide-header {
       display: flex;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--text-main);
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .badge {
       display: inline-block;
-      font-size: clamp(10px, 0.9vw, 13px);
+      font-size: clamp(10px, 0.86vw, 12px);
       font-weight: 700;
       letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent-blue);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(15, 76, 58, 0.1);
+      color: var(--accent-green);
+      border: 1px solid rgba(15, 76, 58, 0.35);
       margin-bottom: 6px;
     }
 
     .slide-title {
-      font-size: clamp(20px, 2.2vw, 32px);
+      font-size: clamp(20px, 2.15vw, 31px);
       font-weight: 900;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
     }
 
     .slide-subtitle {
-      font-size: clamp(11px, 1vw, 14px);
+      font-size: clamp(11px, 0.96vw, 13.5px);
       color: var(--text-muted);
+      font-weight: 500;
     }
 
     .grid-2 {
@@ -132,20 +144,22 @@
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
       min-height: 0;
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
     }
 
     .card-title {
-      font-size: clamp(13px, 1.15vw, 17px);
+      font-size: clamp(13px, 1.12vw, 16.5px);
       font-weight: 700;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--text-main);
     }
 
     .kpi-row {
@@ -158,13 +172,18 @@
     .kpi {
       background: var(--bg-card-alt);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-top: 3px solid var(--accent-green);
+      border-radius: 6px;
       padding: 10px 12px;
     }
+
+    .kpi.red { border-top-color: var(--accent-red); }
+    .kpi.amber { border-top-color: var(--accent-amber); }
 
     .kpi-label {
       font-size: clamp(10px, 0.85vw, 12px);
       color: var(--text-muted);
+      font-weight: 500;
       margin-bottom: 4px;
     }
 
@@ -191,75 +210,80 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      font-size: clamp(11px, 1.02vw, 15px);
+      font-size: clamp(11px, 1.02vw, 14.5px);
       line-height: 1.55;
     }
 
     ul.points li {
       position: relative;
       padding-left: 16px;
-      color: #e2e8f0;
+      color: #292524;
     }
 
     ul.points li::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 0.55em;
+      top: 0.56em;
       width: 7px;
       height: 7px;
-      border-radius: 50%;
-      background: var(--accent-blue);
+      border-radius: 2px;
+      background: var(--accent-green);
     }
 
-    ul.points.rose li::before { background: var(--accent-rose); }
+    ul.points.red li::before { background: var(--accent-red); }
     ul.points.amber li::before { background: var(--accent-amber); }
-    ul.points.emerald li::before { background: var(--accent-emerald); }
-    ul.points.indigo li::before { background: var(--accent-indigo); }
+    ul.points.blue li::before { background: var(--accent-blue); }
 
-    .highlight-rose { color: var(--accent-rose); font-weight: 700; }
+    .highlight-red { color: var(--accent-red); font-weight: 700; }
     .highlight-amber { color: var(--accent-amber); font-weight: 700; }
+    .highlight-green { color: var(--accent-green); font-weight: 700; }
     .highlight-blue { color: var(--accent-blue); font-weight: 700; }
-    .highlight-emerald { color: var(--accent-emerald); font-weight: 700; }
 
     /* Cover Slide */
     .cover {
       justify-content: center;
       align-items: flex-start;
       padding: 6% 7%;
+      background:
+        radial-gradient(circle at 88% 22%, rgba(15, 76, 58, 0.08), transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(185, 28, 28, 0.06), transparent 38%),
+        var(--bg-slide);
     }
 
     .cover h1 {
-      font-size: clamp(30px, 3.8vw, 56px);
+      font-size: clamp(30px, 3.85vw, 56px);
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.22;
       margin: 14px 0 18px 0;
-      background: linear-gradient(95deg, #f8fafc 30%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent-green);
     }
 
     .cover p.lead {
-      font-size: clamp(15px, 1.45vw, 21px);
+      font-size: clamp(15px, 1.42vw, 20px);
       color: var(--text-muted);
+      font-weight: 500;
       margin-bottom: 36px;
     }
 
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 28px;
       padding-top: 20px;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--text-main);
       font-size: clamp(11px, 1vw, 14px);
-      color: #cbd5e1;
+      color: var(--text-main);
+      font-weight: 500;
       width: 100%;
     }
 
     .meta-item span {
       color: var(--text-muted);
       display: block;
-      font-size: 0.85em;
+      font-size: 0.82em;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       margin-bottom: 2px;
     }
 
@@ -267,41 +291,47 @@
     .flow-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-top: 4px solid var(--accent-green);
+      border-radius: 8px;
       padding: 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      position: relative;
+      box-shadow: 0 2px 8px rgba(28, 25, 23, 0.04);
     }
 
+    .flow-card.amber { border-top-color: var(--accent-amber); }
+    .flow-card.blue { border-top-color: var(--accent-blue); }
+
     .step-num {
-      font-size: clamp(11px, 0.9vw, 13px);
+      font-size: clamp(11px, 0.88vw, 12.5px);
       font-weight: 900;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       margin-bottom: 8px;
     }
 
     .flow-arrow {
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--text-main);
+      font-weight: 700;
       text-align: center;
       margin-top: auto;
       padding: 8px 10px;
-      background: rgba(255,255,255,0.03);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
+      background: var(--bg-card-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
     }
 
     /* Formula box */
     .formula-bar {
       margin-top: 12px;
       padding: 10px 18px;
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
+      background: rgba(15, 76, 58, 0.07);
+      border: 1px solid rgba(15, 76, 58, 0.3);
+      border-left: 4px solid var(--accent-green);
+      border-radius: 6px;
       font-size: clamp(11px, 0.95vw, 14px);
-      color: #e2e8f0;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -310,20 +340,21 @@
 
     /* Prediction Hero */
     .hero-pred {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.12));
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 14px;
+      background: var(--accent-green);
+      color: #f6f4ef;
+      border-radius: 8px;
       padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 76, 58, 0.2);
     }
 
     .hero-val {
       font-size: clamp(28px, 3.2vw, 44px);
       font-weight: 900;
-      color: var(--accent-blue);
+      color: #fef3c7;
     }
 
     /* Bottom Navigation */
@@ -337,6 +368,7 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-muted);
+      font-weight: 500;
       pointer-events: none;
     }
 
@@ -348,20 +380,22 @@
     }
 
     button.nav-btn {
-      background: rgba(30, 41, 59, 0.85);
+      background: var(--bg-card);
       color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
       padding: 4px 12px;
       cursor: pointer;
       font-family: inherit;
       font-size: 12px;
-      transition: background 0.15s;
+      font-weight: 700;
+      transition: all 0.15s;
     }
 
     button.nav-btn:hover {
-      background: rgba(56, 189, 248, 0.25);
-      border-color: var(--accent-blue);
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
     }
 
     .dots {
@@ -374,14 +408,14 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.35);
+      background: rgba(28, 25, 23, 0.22);
       cursor: pointer;
     }
 
     .dot.active {
       width: 22px;
       border-radius: 999px;
-      background: var(--accent-blue);
+      background: var(--accent-green);
     }
   </style>
 </head>
@@ -414,17 +448,17 @@
       <div class="grid-2">
         <div class="card">
           <div class="kpi-row">
-            <div class="kpi">
+            <div class="kpi red">
               <div class="kpi-label">11 月 CPI 年增率</div>
-              <div class="kpi-value highlight-rose">2.53%</div>
+              <div class="kpi-value highlight-red">2.53%</div>
               <div class="kpi-note">連 7 個月破 2% 警戒線</div>
             </div>
             <div class="kpi">
               <div class="kpi-label">去年同期 (基期)</div>
-              <div class="kpi-value highlight-emerald">1.23%</div>
+              <div class="kpi-value highlight-green">1.23%</div>
               <div class="kpi-note">2025/11 低基期放大漲幅</div>
             </div>
-            <div class="kpi">
+            <div class="kpi amber">
               <div class="kpi-label">PPI 生產者物價</div>
               <div class="kpi-value highlight-amber">20.14%</div>
               <div class="kpi-note">生產端成本壓力顯著</div>
@@ -437,15 +471,15 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span style="color:var(--accent-blue);">●</span> AI 的看法摘要</div>
+          <div class="card-title"><span style="color:var(--accent-green);">■</span> AI 的看法摘要</div>
           <p style="font-size:clamp(10px,0.88vw,12px); color:var(--text-muted); margin-bottom:12px;">
             提問角度：請 AI 解讀 2026 年 11 月台灣 CPI 破 2.53% 的核心原因與後續風險
           </p>
           <ul class="points">
-            <li><span class="highlight-rose">通膨具黏著性</span>：CPI 已連續 7 個月高於 2% 警戒線，月增 0.03%（季調後 +0.17%），整體漲幅較 10 月進一步擴大。</li>
+            <li><span class="highlight-red">通膨具黏著性</span>：CPI 已連續 7 個月高於 2% 警戒線，月增 0.03%（季調後 +0.17%），整體漲幅較 10 月進一步擴大。</li>
             <li><span class="highlight-amber">交通類漲勢居冠</span>：受國際油價及機票燃油附加費調漲帶動，交通及通訊類年增 4.68%，機票創 5 年最大漲幅。</li>
             <li><span class="highlight-blue">民生體感通膨強</span>：外食費連 6 個月逾 3%（本期 3.16%），加上連鎖餐飲陸續調漲，民眾最有感。</li>
-            <li><span class="highlight-emerald">全年溫和但不可輕忽</span>：1–11 月平均 CPI 年增 2.04%，主計總處預估全年約 2.07%，整體尚屬可控但需防範預期心理升溫。</li>
+            <li><span class="highlight-green">全年溫和但不可輕忽</span>：1–11 月平均 CPI 年增 2.04%，主計總處預估全年約 2.07%，整體尚屬可控但需防範預期心理升溫。</li>
           </ul>
         </div>
       </div>
@@ -462,23 +496,23 @@
       </div>
 
       <div class="grid-equal">
-        <div class="card">
+        <div class="card" style="background:var(--bg-card-alt);">
           <div class="card-title"><span style="color:var(--text-muted);">○</span> AI 看到的表層現象</div>
           <ul class="points">
             <li>將焦點集中在油價、機票、外食費等「民眾最有感」的傳統民生消費。</li>
             <li>強調 1–11 月平均 2.04%，傾向給出「全年溫和可控」的中性結論。</li>
             <li>較少量化拆解「<strong>去年低基期效應</strong>」與「<strong>七大類各自權重貢獻度</strong>」。</li>
           </ul>
-          <div style="margin-top:auto; padding:12px; background:rgba(255,255,255,0.03); border-radius:8px; font-size:clamp(11px,0.9vw,13px); color:var(--text-muted);">
+          <div style="margin-top:auto; padding:12px; background:rgba(28,25,23,0.05); border-radius:6px; font-size:clamp(11px,0.9vw,13px); color:var(--text-muted);">
             小結：AI 擅長彙整新聞敘事，但缺乏以「統計基期」與「權重結構」進行的動態拆解。
           </div>
         </div>
 
-        <div class="card" style="border-color:rgba(56,189,248,0.45); background:rgba(19,28,49,0.95);">
-          <div class="card-title"><span style="color:var(--accent-blue);">★</span> 我們組的深入觀點（動態拆解）</div>
-          <ul class="points rose">
-            <li><span class="highlight-emerald">基期效應不可忽略</span>：2025 年 11 月 CPI 年增率僅 <strong>1.23%</strong>，低基期會放大本期年增率；若單看月增率僅 +0.03%，短期動能並非失控飆漲。</li>
-            <li><span class="highlight-rose">AI 需求推升「教養娛樂類」</span>：教養設備及用具年增高達 <strong>9.84%</strong>（創 1982 年以來紀錄），主因 AI 搶奪記憶體與零組件產能，導致<strong>電腦價格年漲 8.68%</strong>。</li>
+        <div class="card" style="border:1.5px solid var(--accent-green);">
+          <div class="card-title"><span style="color:var(--accent-green);">★</span> 我們組的深入觀點（動態拆解）</div>
+          <ul class="points red">
+            <li><span class="highlight-green">基期效應不可忽略</span>：2025 年 11 月 CPI 年增率僅 <strong>1.23%</strong>，低基期會放大本期年增率；若單看月增率僅 +0.03%，短期動能並非失控飆漲。</li>
+            <li><span class="highlight-red">AI 需求推升「教養娛樂類」</span>：教養設備及用具年增高達 <strong>9.84%</strong>（創 1982 年以來紀錄），主因 AI 搶奪記憶體與零組件產能，導致<strong>電腦價格年漲 8.68%</strong>。</li>
             <li><span class="highlight-amber">PPI 20.14% 的轉嫁警訊</span>：生產端物價遠高於 CPI（2.53%），代表部分廠商仍在吸收成本；隨車商與計程車等陸續評估調價，價格具向上僵固性。</li>
           </ul>
         </div>
@@ -507,10 +541,10 @@
           <div class="card-title"><span style="color:var(--accent-amber);">▲</span> 解釋落差的三大核心原因</div>
           <ul class="points amber">
             <li><span class="highlight-amber">科技與電子零組件超預期</span>：教養設備及用具（+9.84%）與電腦（+8.68%）漲幅創數十年紀錄，過去總經模型較少預料到 AI 產能排擠效應。</li>
-            <li><span class="highlight-rose">機票與燃油附加費居高不下</span>：疫後旅遊需求延續，加上國際油價波動推升燃油附加費，使交通及通訊類年增 4.68%。</li>
+            <li><span class="highlight-red">機票與燃油附加費居高不下</span>：疫後旅遊需求延續，加上國際油價波動推升燃油附加費，使交通及通訊類年增 4.68%。</li>
             <li><span class="highlight-blue">外食費僵固性強</span>：餐飲業者反映人事與原物料成本，外食費年增 3.16%，調漲後難以回落，墊高核心通膨底部。</li>
           </ul>
-          <div style="margin-top:auto; padding:12px; background:rgba(251,191,36,0.08); border:1px solid rgba(251,191,36,0.3); border-radius:8px; font-size:clamp(11px,0.9vw,13px);">
+          <div style="margin-top:auto; padding:12px; background:rgba(180,83,9,0.08); border:1px solid rgba(180,83,9,0.3); border-radius:6px; font-size:clamp(11px,0.9vw,13px);">
             <strong style="color:var(--accent-amber);">低基期放大效果：</strong>2025 年 11 月 CPI 年增率僅 <strong>1.23%</strong>，低基期進一步放大了本期的年增幅落差。
           </div>
         </div>
@@ -529,16 +563,16 @@
 
       <div class="grid-3">
         <div class="flow-card">
-          <div class="step-num" style="color:var(--accent-emerald);">STEP 01 ｜ 基期效應校正</div>
+          <div class="step-num" style="color:var(--accent-green);">STEP 01 ｜ 基期效應校正</div>
           <div class="card-title">拆解年增率 (YoY) 動能</div>
-          <ul class="points emerald">
+          <ul class="points">
             <li>區分「<strong>去年同期基期高低</strong>」與「<strong>當月環比變動 (MoM)</strong>」。</li>
             <li>避免被單一月份的低基期誤導，建立 12 月基準水位。</li>
           </ul>
           <div class="flow-arrow">變數：2025/12 基期水準 ＋ 12 月 MoM 動能</div>
         </div>
 
-        <div class="flow-card">
+        <div class="flow-card amber">
           <div class="step-num" style="color:var(--accent-amber);">STEP 02 ｜ 七大類分項預測</div>
           <div class="card-title">針對高波動與高權重分項給定方向</div>
           <ul class="points amber">
@@ -549,10 +583,10 @@
           <div class="flow-arrow">產出：七大類各自預估年增率 r<sub>i</sub></div>
         </div>
 
-        <div class="flow-card">
-          <div class="step-num" style="color:var(--accent-indigo);">STEP 03 ｜ 權重加權合成</div>
+        <div class="flow-card blue">
+          <div class="step-num" style="color:var(--accent-blue);">STEP 03 ｜ 權重加權合成</div>
           <div class="card-title">依各類權重加總得整體 CPI</div>
-          <ul class="points indigo">
+          <ul class="points blue">
             <li>以各類別權重 w<sub>i</sub> 乘上預估漲幅 r<sub>i</sub>，加總得到總指數預估值。</li>
             <li>搭配 <strong>PPI 20.14%</strong> 遞延效應作為情境上下緣調整。</li>
           </ul>
@@ -561,7 +595,7 @@
       </div>
 
       <div class="formula-bar">
-        <div><strong style="color:var(--accent-blue);">核心概念公式：</strong> 整體 CPI 年增率預估 ≈ Σ ( 七大類權重 w<sub>i</sub> × 分項預估年增率 r<sub>i</sub> )</div>
+        <div><strong style="color:var(--accent-green);">核心概念公式：</strong> 整體 CPI 年增率預估 ≈ Σ ( 七大類權重 w<sub>i</sub> × 分項預估年增率 r<sub>i</sub> )</div>
         <div style="color:var(--text-muted); font-size:0.9em;">優勢：可清楚定位「是哪一類」與「是不是基期」推動下期數字</div>
       </div>
     </section>
@@ -578,7 +612,7 @@
 
       <div class="hero-pred">
         <div>
-          <div style="font-size:clamp(11px,0.95vw,14px); color:var(--text-muted); margin-bottom:4px;">12 月 CPI 年增率點估計（預估區間：2.3% ～ 2.6%）</div>
+          <div style="font-size:clamp(11px,0.95vw,14px); color:rgba(246,244,239,0.82); margin-bottom:4px;">12 月 CPI 年增率點估計（預估區間：2.3% ～ 2.6%）</div>
           <div style="font-size:clamp(13px,1.15vw,16px); font-weight:700;">仍高於 2% 通膨警戒線，呈現「高檔微幅收斂或震盪」格局</div>
         </div>
         <div class="hero-val">2.45%</div>
@@ -593,14 +627,14 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span style="color:var(--accent-emerald);">✓</span> 模型推估依據與風險情境</div>
-          <ul class="points emerald">
-            <li><span class="highlight-emerald">下拉力量（食物類蔬果回穩）</span>：主計總處評估 12 月氣候轉穩，先前受降雨影響的蔬果漲幅可望收斂，抵銷部分壓力。</li>
+          <div class="card-title"><span style="color:var(--accent-green);">✓</span> 模型推估依據與風險情境</div>
+          <ul class="points">
+            <li><span class="highlight-green">下拉力量（食物類蔬果回穩）</span>：主計總處評估 12 月氣候轉穩，先前受降雨影響的蔬果漲幅可望收斂，抵銷部分壓力。</li>
             <li><span class="highlight-amber">上推力量（年底旺季與外食）</span>：聖誕與跨年餐飲消費升溫，加上業者持續反映成本，外食費漲幅維持 3% 以上高檔。</li>
             <li><span class="highlight-blue">成本壓力（PPI 遞延傳導）</span>：11 月 PPI 年增 20.14%，短期內消費性電子（教養娛樂類）與耐久財價格不易大幅滑落。</li>
           </ul>
-          <div style="margin-top:auto; padding:10px 12px; background:rgba(251,113,133,0.1); border:1px solid rgba(251,113,133,0.35); border-radius:8px; font-size:clamp(10px,0.88vw,13px);">
-            <strong style="color:var(--accent-rose);">⚠ 上行風險情境：</strong>若 12 月國際油價突然大漲或強烈寒流影響菜價，實際公布值可能突破 <strong>2.6%</strong>。
+          <div style="margin-top:auto; padding:10px 12px; background:rgba(185,28,28,0.08); border:1px solid rgba(185,28,28,0.3); border-radius:6px; font-size:clamp(10px,0.88vw,13px);">
+            <strong style="color:var(--accent-red);">⚠ 上行風險情境：</strong>若 12 月國際油價突然大漲或強烈寒流影響菜價，實際公布值可能突破 <strong>2.6%</strong>。
           </div>
         </div>
       </div>
@@ -652,8 +686,8 @@
       }
     });
 
-    // Global Chart defaults
-    Chart.defaults.color = '#94a3b8';
+    // Global Chart defaults (Light Editorial Theme)
+    Chart.defaults.color = '#57534e';
     Chart.defaults.font.family = "'Noto Sans TC', sans-serif";
 
     // Slide 1 Chart: CPI Trend
@@ -665,17 +699,17 @@
           {
             label: 'CPI 年增率 (%)',
             data: [1.23, 2.04, 2.07, 2.53],
-            borderColor: '#fb7185',
-            backgroundColor: 'rgba(251, 113, 133, 0.16)',
+            borderColor: '#b91c1c',
+            backgroundColor: 'rgba(185, 28, 28, 0.12)',
             fill: true,
             tension: 0.3,
             pointRadius: 5,
-            pointBackgroundColor: '#fb7185'
+            pointBackgroundColor: '#b91c1c'
           },
           {
             label: '2% 通膨警戒線',
             data: [2.0, 2.0, 2.0, 2.0],
-            borderColor: '#fbbf24',
+            borderColor: '#b45309',
             borderDash: [6, 6],
             borderWidth: 2,
             pointRadius: 0,
@@ -686,9 +720,9 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { position: 'top', labels: { boxWidth: 12 } } },
+        plugins: { legend: { position: 'top', labels: { boxWidth: 12, color: '#1c1917' } } },
         scales: {
-          y: { min: 0.5, max: 3.0, grid: { color: 'rgba(148,163,184,0.1)' } },
+          y: { min: 0.5, max: 3.0, grid: { color: 'rgba(28,25,23,0.08)' } },
           x: { grid: { display: false } }
         }
       }
@@ -703,9 +737,9 @@
           label: '年增率 (%)',
           data: [9.84, 8.68, 4.68, 3.16, 2.53, 2.0],
           backgroundColor: [
-            '#fb7185', '#f43f5e', '#fbbf24', '#38bdf8', '#818cf8', 'rgba(148,163,184,0.4)'
+            '#991b1b', '#b91c1c', '#b45309', '#1e40af', '#0f4c3a', '#a8a29e'
           ],
-          borderRadius: 6
+          borderRadius: 4
         }]
       },
       options: {
@@ -714,8 +748,8 @@
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { callback: v => v + '%' } },
-          y: { grid: { display: false } }
+          x: { grid: { color: 'rgba(28,25,23,0.08)' }, ticks: { callback: v => v + '%' } },
+          y: { grid: { display: false }, ticks: { color: '#1c1917' } }
         }
       }
     });
@@ -728,8 +762,8 @@
         datasets: [{
           label: 'CPI 年增率 (%)',
           data: [1.23, 2.53, 2.30, 2.45, 2.60],
-          backgroundColor: ['#475569', '#fb7185', '#34d399', '#38bdf8', '#fbbf24'],
-          borderRadius: 6
+          backgroundColor: ['#78716c', '#b91c1c', '#0f766e', '#0f4c3a', '#b45309'],
+          borderRadius: 4
         }]
       },
       options: {
@@ -737,8 +771,8 @@
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
         scales: {
-          y: { min: 0, max: 3.0, grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { callback: v => v + '%' } },
-          x: { grid: { display: false } }
+          y: { min: 0, max: 3.0, grid: { color: 'rgba(28,25,23,0.08)' }, ticks: { callback: v => v + '%' } },
+          x: { grid: { display: false }, ticks: { color: '#1c1917' } }
         }
       }
     });
